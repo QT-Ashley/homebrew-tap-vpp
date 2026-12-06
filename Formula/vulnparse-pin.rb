@@ -4,15 +4,15 @@
 class VulnparsePin < Formula
   desc "Vulnerability Intelligence and Decision Support Engine"
   homepage "https://vulnparse-pin.com"
-  url "https://github.com/QT-Ashley/VulnParse-Pin/releases/download/v2.1.0/vulnparse_pin-2.1.0.tar.gz"
-  sha256 "c88d24165973ed5249e750cfaa36f01fa1b6b9d3d2d64e4bd6211c5304a2646a"
+  url "https://github.com/QT-Ashley/VulnParse-Pin/releases/download/v2.1.1/vulnparse_pin-2.1.1.tar.gz"
+  sha256 "cbe2b860277174f79c68b253a93316d161a2237baa6e40dfb00df83934baca81"
   license "Apache-2.0"
 
   bottle do
-    root_url "https://github.com/QT-Ashley/VulnParse-Pin/releases/download/v2.1.0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "de5dbb48f7644c5875708107cb16388257b8bd66aa14a2467f887c68f3ae494e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "dae8c458bdcdea802de98b8742ee666e27d0345cc69170392c665ea0fc12993f"
-    sha256 cellar: :any_skip_relocation, arm64_linux: "ed33b27943118b714638190f11afe298e02486703a3d367cd37fcc1e0f0e9fed"
+    root_url "https://github.com/QT-Ashley/VulnParse-Pin/releases/download/v2.1.1"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e61a05501c02f35070dddf6410da95c99d4908a5b0cffc1f6324a7d22eee46df"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "3a3ef38ca3049375d8802a2716edbf615bdbb31bcb0e7aa92a45b72f249976c6"
+    sha256 cellar: :any_skip_relocation, arm64_linux: "8848c4220c9c1d1f58f3387b82831445b237a651642aaae69574186a1a43ad6b"
   end
 
   depends_on "python@3.12"
