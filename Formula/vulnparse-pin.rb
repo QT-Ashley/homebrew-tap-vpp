@@ -1,26 +1,46 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2025-2026 Quashawn Ashley
 
+require "digest"
+
 class VulnparsePin < Formula
   desc "Vulnerability Intelligence and Decision Support Engine"
   homepage "https://vulnparse-pin.com"
-  url "https://github.com/QT-Ashley/VulnParse-Pin/releases/download/v2.1.1/vulnparse_pin-2.1.1.tar.gz"
-  sha256 "cbe2b860277174f79c68b253a93316d161a2237baa6e40dfb00df83934baca81"
+  url "https://github.com/QT-Ashley/VulnParse-Pin/releases/download/v2.1.2/vulnparse_pin-2.1.2.tar.gz"
+  sha256 "c90347942d35e39204b154a8c3c6ab7d3aa724e6d8f26ab8eaa4919aae80626a"
   license "Apache-2.0"
 
   bottle do
-    root_url "https://github.com/QT-Ashley/VulnParse-Pin/releases/download/v2.1.1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e61a05501c02f35070dddf6410da95c99d4908a5b0cffc1f6324a7d22eee46df"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "3a3ef38ca3049375d8802a2716edbf615bdbb31bcb0e7aa92a45b72f249976c6"
-    sha256 cellar: :any_skip_relocation, arm64_linux: "8848c4220c9c1d1f58f3387b82831445b237a651642aaae69574186a1a43ad6b"
+    root_url "https://github.com/QT-Ashley/VulnParse-Pin/releases/download/v2.1.2"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "742c35dfa7bd295ba5901d1f637e65770d5c51f3df23aedb015b46918cd0531a"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "2de2e446685b1d58cbda02b0849884c636761d5a18ac30dcc6a86aee9b78f5ae"
+    sha256 cellar: :any_skip_relocation, arm64_linux: "1669648917809426317c6fe4b3ae6837d86e2453ff571e818c0882e707b8757e"
   end
 
   depends_on "python@3.12"
 
   def install
     python3 = Formula["python@3.12"].opt_bin/"python3.12"
+    build_venv = buildpath/"build-venv"
+    system python3, "-m", "venv", build_venv
+    system build_venv/"bin/python", "-m", "pip", "install",
+           "--no-cache-dir", "--require-hashes", "--only-binary=:all:",
+           "-r", buildpath/"packaging/requirements-build.txt"
+    system build_venv/"bin/python", "-m", "build", "--no-isolation",
+           "--wheel", "--outdir", buildpath/"dist-wheel", buildpath
+
     system python3, "-m", "venv", libexec
-    system libexec/"bin/python", "-m", "pip", "install", "--no-cache-dir", ".[ui]"
+    system libexec/"bin/python", "-m", "pip", "install",
+           "--no-cache-dir", "--require-hashes", "--only-binary=:all:",
+           "-r", buildpath/"packaging/requirements-ui.txt"
+
+    wheel = Dir[buildpath/"dist-wheel/*.whl"].fetch(0)
+    wheel_sha = Digest::SHA256.file(wheel).hexdigest
+    wheel_req = buildpath/"vpp-wheel.txt"
+    wheel_req.write("#{wheel} --hash=sha256:#{wheel_sha}\n")
+    system libexec/"bin/python", "-m", "pip", "install",
+           "--no-cache-dir", "--no-index", "--no-deps", "--require-hashes",
+           "-r", wheel_req
 
     %w[vpp vulnparse-pin].each do |cmd|
       (bin/cmd).write <<~SH
