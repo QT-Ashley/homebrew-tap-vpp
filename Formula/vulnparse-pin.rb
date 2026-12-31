@@ -6,15 +6,15 @@ require "digest"
 class VulnparsePin < Formula
   desc "Vulnerability Intelligence and Decision Support Engine"
   homepage "https://vulnparse-pin.com"
-  url "https://github.com/NullEgress/VulnParse-Pin/releases/download/v2.2.1/vulnparse_pin-2.2.1.tar.gz"
-  sha256 "651952e7dee320405fc84a48bea84ff244af3ec0705594d0a0c9b0a0eaa01024"
+  url "https://github.com/NullEgress/VulnParse-Pin/releases/download/v2.3.0/vulnparse_pin-2.3.0.tar.gz"
+  sha256 "dff83f1083f9326d6585a5dc17aa2bcb3c32f0218b8c3e698ed8f0b4899e2521"
   license "Apache-2.0"
 
   bottle do
-    root_url "https://github.com/NullEgress/VulnParse-Pin/releases/download/v2.2.1"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "edede6c29abc23dfc79ec8d72ac06a7cb2f70d6403655dad07b543c0bdecfeb1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "b60df3541caa64764f255e526c47ed9d3280ca785696b825102564b9105cb5f1"
-    sha256 cellar: :any_skip_relocation, arm64_linux: "fbe02fc456eabae84d6f1206766f22ab7084e2dbec305d322bfa16e606de40ff"
+    root_url "https://github.com/NullEgress/VulnParse-Pin/releases/download/v2.3.0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ca642bd80204677ab4d49bec3ce555c1c4d61fd7c307fbf14ac00583745aeae5"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "68bec747ab17e4278577a0263c9cc38badacc7f5fa114dcff52fbb6a304d65ca"
+    sha256 cellar: :any_skip_relocation, arm64_linux: "f17893d243605673b1d267e09f8ebd4d4244cc56d5b1c0a5d2f4f98baff69afc"
   end
 
   depends_on "python@3.12"
